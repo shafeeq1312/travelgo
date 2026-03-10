@@ -5,6 +5,7 @@ Main Application Factory Module
 
 from flask import Flask, render_template, request, session
 from dotenv import load_dotenv
+from botocore.exceptions import ClientError
 from config import Config
 from services.dynamodb_service import get_dynamodb_resource, ensure_tables
 
@@ -45,16 +46,20 @@ def create_app():
     
     # Initialize DynamoDB and required tables.
     dynamodb = get_dynamodb_resource(app.config)
-    table_prefix = app.config['DYNAMODB_TABLE_PREFIX']
     table_names = {
-        'users': f'{table_prefix}users',
-        'flights': f'{table_prefix}flights',
-        'hotels': f'{table_prefix}hotels',
-        'trains': f'{table_prefix}trains',
-        'buses': f'{table_prefix}buses',
-        'bookings': f'{table_prefix}bookings',
+        'users': 'travelgo_users',
+        'flights': 'travelgo_flights',
+        'hotels': 'travelgo_hotels',
+        'trains': 'travelgo_trains',
+        'buses': 'travelgo_buses',
+        'bookings': 'travelgo_bookings',
     }
-    ensure_tables(dynamodb, list(table_names.values()))
+    try:
+        ensure_tables(dynamodb, list(table_names.values()))
+    except ClientError as exc:
+        raise RuntimeError(
+            "DynamoDB initialization failed. Verify IAM role permissions and AWS setup."
+        ) from exc
 
     # Initialize models
     user_model = UserModel(dynamodb, table_names['users'])

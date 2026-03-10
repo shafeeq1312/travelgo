@@ -3,28 +3,9 @@ from botocore.exceptions import ClientError
 
 
 def get_dynamodb_resource(config):
-    """Build a DynamoDB resource from app config."""
-    access_key = config.get("AWS_ACCESS_KEY_ID")
-    secret_key = config.get("AWS_SECRET_ACCESS_KEY")
-    endpoint_url = config.get("DYNAMODB_ENDPOINT_URL")
-
-    # Local dev fallback: run against DynamoDB Local without requiring AWS creds.
-    if not access_key or not secret_key:
-        access_key = "localdev"
-        secret_key = "localdev"
-        if not endpoint_url:
-            endpoint_url = "http://[::1]:8000"
-
-    kwargs = {
-        "region_name": config["AWS_REGION"],
-        "aws_access_key_id": access_key,
-        "aws_secret_access_key": secret_key,
-    }
-
-    if endpoint_url:
-        kwargs["endpoint_url"] = endpoint_url
-
-    return boto3.resource("dynamodb", **kwargs)
+    """Build a DynamoDB resource using boto3 default configuration."""
+    _ = config  # Kept for backward-compatible call signature.
+    return boto3.resource("dynamodb")
 
 
 def _table_exists(dynamodb_client, table_name):
