@@ -3,9 +3,9 @@ from botocore.exceptions import ClientError
 
 
 def get_dynamodb_resource(config):
-    """Build a DynamoDB resource using boto3 default configuration."""
-    _ = config  # Kept for backward-compatible call signature.
-    return boto3.resource("dynamodb")
+    """Build a DynamoDB resource using boto3with IAM role credentials."""
+    region = config.get('AWS_REGION', 'ap-south-1')
+    return boto3.resource("dynamodb", region_name=region)
 
 
 def _table_exists(dynamodb_client, table_name):

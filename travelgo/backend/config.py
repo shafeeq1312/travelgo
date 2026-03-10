@@ -7,8 +7,9 @@ class Config:
     # Flask settings
     SECRET_KEY = os.environ.get('SECRET_KEY', 'travelgo-secret-key-change-in-production')
     
-    # DynamoDB credentials/region are resolved by boto3 default chain
-    # (EC2 IAM role, shared config, or environment outside this project).
+    # DynamoDB credentials are resolved by AWS IAM role on EC2.
+    # Region is set via AWS_REGION env variable or defaults to ap-south-1.
+    AWS_REGION = os.environ.get('AWS_REGION', 'ap-south-1')
     
     # Session settings
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
