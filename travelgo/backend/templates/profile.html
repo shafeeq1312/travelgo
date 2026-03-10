@@ -22,7 +22,7 @@
                     </div>
                     <div class="info-item">
                         <label><i class="fas fa-calendar"></i> Member Since</label>
-                        <span>{{ user.created_at.strftime('%B %d, %Y') }}</span>
+                        <span>{{ user.created_at|format_date('%B %d, %Y') }}</span>
                     </div>
                 </div>
                 

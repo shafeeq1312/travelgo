@@ -148,7 +148,7 @@
                     <div class="booking-summary">
                         <div class="booking-date">
                             <i class="fas fa-calendar"></i>
-                            Booked on {{ booking.booking_date.strftime('%B %d, %Y') }}
+                            Booked on {{ booking.booking_date|format_date('%B %d, %Y') }}
                         </div>
                         <div class="booking-price">
                             <span class="label">Total Amount</span>

@@ -148,7 +148,7 @@
                         </div>
                         <div class="detail-item">
                             <label>Booking Date</label>
-                            <span>{{ booking.booking_date.strftime('%B %d, %Y at %I:%M %p') }}</span>
+                            <span>{{ booking.booking_date|format_date('%B %d, %Y at %I:%M %p') }}</span>
                         </div>
                         {% if booking.get('payment_info') and booking.payment_info.get('method') %}
                         <div class="detail-item">

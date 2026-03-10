@@ -44,6 +44,31 @@ def create_app():
     app.jinja_env.globals['min'] = min
     app.jinja_env.globals['max'] = max
     
+    # Add date formatter filter for string dates from DynamoDB
+    def format_date(date_obj, fmt='%B %d, %Y'):
+        """Format date object or string to specified format."""
+        if not date_obj:
+            return ''
+        try:
+            from datetime import datetime
+            # If it's a string, try to parse it
+            if isinstance(date_obj, str):
+                # Try ISO format first
+                try:
+                    dt = datetime.fromisoformat(date_obj.replace('Z', '+00:00'))
+                except:
+                    try:
+                        dt = datetime.strptime(date_obj, '%Y-%m-%d %H:%M:%S')
+                    except:
+                        return date_obj  # Return as-is if can't parse
+            else:
+                dt = date_obj
+            return dt.strftime(fmt)
+        except:
+            return str(date_obj)
+    
+    app.jinja_env.filters['format_date'] = format_date
+    
     # Initialize DynamoDB and required tables.
     dynamodb = get_dynamodb_resource(app.config)
     table_names = {

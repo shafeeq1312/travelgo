@@ -135,7 +135,7 @@
                                     {{ booking.status|capitalize }}
                                 </span>
                             </td>
-                            <td>{{ booking.booking_date.strftime('%b %d, %Y') }}</td>
+                            <td>{{ booking.booking_date|format_date('%b %d, %Y') }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
